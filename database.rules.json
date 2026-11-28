@@ -1,0 +1,21 @@
+{
+  "rules": {
+    "rooms": {
+      ".read": "auth != null",
+      "$room": {
+        ".write": "auth != null",
+        "name": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 40" },
+        "lastText": { ".validate": "newData.isString() && newData.val().length <= 200" }
+      }
+    },
+    "messages": {
+      "$room": {
+        ".read": "auth != null",
+        "$msg": {
+          ".write": "auth != null && !data.exists()",
+          ".validate": "newData.hasChildren(['uid','name','text','ts']) && newData.child('uid').val() === auth.uid && newData.child('text').isString() && newData.child('text').val().length > 0 && newData.child('text').val().length <= 1000"
+        }
+      }
+    }
+  }
+}
