@@ -1,32 +1,57 @@
+/* Cores: roxo só nos detalhes (botões, balão próprio, item selecionado). Para mudar o tema, edite estas variáveis. */
 :root {
-  /* Para trocar o tema, mude só estas cores */
-  --accent: #3390ec;
-  --bubble-me: #e3f4d0;
+  --accent: #820ad1;
+  --on-accent: #ffffff;
+  --accent-soft: #f1e4fb;
+  --bubble-me: #ead7fa;
   --bubble-other: #ffffff;
-  --chat-bg: #cfdde8;
+  --chat-bg: #efe9f5;
   --side-bg: #ffffff;
-  --text: #17212b;
-  --muted: #7d8b98;
+  --text: #1d1526;
+  --muted: #7b7186;
+  --border: #e4dcec;
+  --hover: #f6f1fa;
+  --input: #ffffff;
+  --name-l: 38%;
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --accent: #a24de8;
+  --on-accent: #ffffff;
+  --accent-soft: #38234f;
+  --bubble-me: #4a1d73;
+  --bubble-other: #2a2433;
+  --chat-bg: #14101a;
+  --side-bg: #1e1927;
+  --text: #f1ecf7;
+  --muted: #9a90a8;
+  --border: #322a3d;
+  --hover: #272031;
+  --input: #2a2433;
+  --name-l: 68%;
+  color-scheme: dark;
 }
 * { box-sizing: border-box; margin: 0; }
 html, body, #root { height: 100%; }
-body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--text); }
+body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--text); background: var(--side-bg); }
 button { font: inherit; border: 0; cursor: pointer; }
+input { color: var(--text); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 .app { display: grid; grid-template-columns: 340px 1fr; height: 100%; }
-aside { background: var(--side-bg); border-right: 1px solid #dfe3e7; display: flex; flex-direction: column; min-height: 0; }
-aside header, main > header { display: flex; align-items: center; gap: 12px; height: 56px; padding: 0 16px; background: var(--side-bg); border-bottom: 1px solid #dfe3e7; }
+aside { background: var(--side-bg); border-right: 1px solid var(--border); display: flex; flex-direction: column; min-height: 0; }
+aside header, main > header { display: flex; align-items: center; gap: 12px; height: 56px; padding: 0 16px; background: var(--side-bg); border-bottom: 1px solid var(--border); }
 aside h1 { font-size: 19px; flex: 1; }
-aside header button { width: 36px; height: 36px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 22px; line-height: 1; }
+aside header button { width: 36px; height: 36px; border-radius: 50%; background: var(--accent); color: var(--on-accent); font-size: 22px; line-height: 1; }
+aside header .tema { background: none; color: var(--muted); font-size: 20px; }
+aside header .tema:hover { background: var(--hover); }
 aside ul { list-style: none; padding: 0; overflow-y: auto; flex: 1; }
 aside li { display: grid; grid-template-columns: 50px 1fr auto; gap: 12px; align-items: center; padding: 9px 14px; cursor: pointer; }
-aside li:hover { background: #f1f3f5; }
-aside li.on { background: var(--accent); color: #fff; }
+aside li:hover { background: var(--hover); }
+aside li.on { background: var(--accent-soft); box-shadow: inset 3px 0 0 var(--accent); }
 aside li div { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
 aside li span { font-size: 14px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 aside li time { font-size: 12px; color: var(--muted); align-self: start; padding-top: 6px; }
-aside li.on span, aside li.on time { color: #ffffffcc; }
 
 .avatar { border-radius: 50%; color: #fff; display: grid; place-items: center; font-weight: 600; flex: none; }
 
@@ -38,17 +63,17 @@ main { display: flex; flex-direction: column; min-height: 0; background: var(--c
 .msg small { display: block; font-weight: 600; font-size: 13px; }
 .msg p { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.35; }
 .msg time { display: block; text-align: right; font-size: 11px; color: var(--muted); }
-.composer { display: flex; gap: 8px; padding: 10px 12px; background: var(--side-bg); }
-.composer input { flex: 1; border: 1px solid #dfe3e7; border-radius: 22px; padding: 11px 16px; font: inherit; }
-.composer button { width: 44px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 18px; }
+.composer { display: flex; gap: 8px; padding: 10px 12px; background: var(--side-bg); border-top: 1px solid var(--border); }
+.composer input { flex: 1; border: 1px solid var(--border); background: var(--input); border-radius: 22px; padding: 11px 16px; font: inherit; }
+.composer button { width: 44px; border-radius: 50%; background: var(--accent); color: var(--on-accent); font-size: 18px; }
 .vazio { margin: auto; background: #0000004d; color: #fff; padding: 6px 14px; border-radius: 16px; font-size: 14px; }
 
 .erro { color: #d33; font-size: 13px; padding: 8px 16px; }
 .login { height: 100%; display: grid; place-items: center; background: var(--chat-bg); padding: 16px; }
-.login form { background: #fff; padding: 28px; border-radius: 16px; width: min(360px, 100%); display: flex; flex-direction: column; gap: 12px; }
+.login form { background: var(--side-bg); padding: 28px; border-radius: 16px; width: min(360px, 100%); display: flex; flex-direction: column; gap: 12px; }
 .login p { color: var(--muted); }
-.login input { border: 1px solid #dfe3e7; border-radius: 10px; padding: 12px; font: inherit; }
-.login button { background: var(--accent); color: #fff; border-radius: 10px; padding: 12px; }
+.login input { border: 1px solid var(--border); background: var(--input); border-radius: 10px; padding: 12px; font: inherit; }
+.login button { background: var(--accent); color: var(--on-accent); border-radius: 10px; padding: 12px; }
 
 @media (max-width: 700px) {
   .app { grid-template-columns: 1fr; }

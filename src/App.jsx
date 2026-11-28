@@ -27,7 +27,16 @@ export default function App() {
   const [msgs, setMsgs] = useState([]);
   const [text, setText] = useState("");
   const [error, setError] = useState("");
+  const [theme, setTheme] = useState(
+    localStorage.getItem("tema") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")
+  );
   const end = useRef();
+
+  // tema claro/escuro (lembrado no navegador)
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    localStorage.setItem("tema", theme);
+  }, [theme]);
 
   // login anônimo (o nome de exibição fica no navegador)
   useEffect(() => {
@@ -109,6 +118,14 @@ export default function App() {
       <aside>
         <header>
           <h1>Conversas</h1>
+          <button
+            className="tema"
+            onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+            aria-label="Alternar tema claro/escuro"
+            title="Alternar tema"
+          >
+            {theme === "dark" ? "☀" : "☾"}
+          </button>
           <button onClick={newRoom} aria-label="Novo grupo" title="Novo grupo">+</button>
         </header>
         {error && <p className="erro">{error}</p>}
@@ -137,7 +154,7 @@ export default function App() {
             <div className="msgs">
               {msgs.map((m) => (
                 <div key={m.id} className={"msg" + (m.uid === uid ? " me" : "")}>
-                  {m.uid !== uid && <small style={{ color: `hsl(${hue(m.name)} 55% 38%)` }}>{m.name}</small>}
+                  {m.uid !== uid && <small style={{ color: `hsl(${hue(m.name)} 55% var(--name-l))` }}>{m.name}</small>}
                   <p>{m.text}</p>
                   <time>{hora(m.ts)}</time>
                 </div>
